@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography Showcase</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'italic';
+      background: #faefef;
+      overflow-x: hidden;
+    }
+    .quote {
+      font-size: 24px;
+      font-style:italic ;
+      text-align: center;
+      margin: 40px auto;
+      width: 80%;
+      border-bottom: 3px solid #aaa;
+      border-radius: 50%/100%;
+      padding-bottom: 20px;
+    }
+    .gallery-container {
+      column-count: 4;
+      column-gap: 16px;
+      padding: 20px;
+    }
+    .gallery-container .image-wrapper {
+      margin-bottom: 16px;
+      break-inside: avoid;
+      cursor: pointer;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .gallery-container .image-wrapper:hover {
+      transform: scale(1.02);
+    }
+    .gallery-container img {
+      width: 100%;
+      display: block;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      position: relative;
+      width: 680px;
+      height: 453.424px;
+      overflow: hidden;
+    }
+    .modal-content img {
+      width: 100%;
+      height: 100%;
+      transition: transform 1s ease;
+    }
+    .modal-content img:hover {
+      transform: scale(1.2);
+    }
+    .close, .arrow {
+      position: absolute;
+      top: 10px;
+      font-size: 24px;
+      color: white;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 50%;
+    }
+    .close {
+      right: 10px;
+    }
+    .arrow.left {
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .arrow.right {
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  </style>
+</head>
+<body>
+  <div class="quote">"A walk in nature is a walk in peace."</div>
+
+  <div class="gallery-container" id="gallery">
+    <!-- Developer manually adds images here -->
+    <div class="image-wrapper"><img src="NA1.JPG" alt="Photo 1" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA2.JPG" alt="Photo 2" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA3.jpg"  alt="Photo 3" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA4.jpg"  alt="Photo 1" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA5.jpg"  alt="Photo 2" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA6.jpg"  alt="Photo 3" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA7.jpg" alt="Photo 1" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA8.jpg"  alt="Photo 2" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA9.jpg"  alt="Photo 3" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA10.jpg"  alt="Photo 1" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA11.jpg" alt="Photo 2" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA12.jpg" alt="Photo 3" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA13.jpg"  alt="Photo 1" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA14.jpg" alt="Photo 2" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA15.jpg"  alt="Photo 3" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA16.jpg"  alt="Photo 1" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA17.jpg" alt="Photo 2" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA18.jpg" alt="Photo 3" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA1.JPG" alt="Photo 1" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA20.jpg"  alt="Photo 2" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA21.JPG" alt="Photo 3" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA22.jpg"  alt="Photo 1" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA23.jpg"  alt="Photo 2" onclick="openModal(this)"></div>
+    <div class="image-wrapper"><img src="NA24.jpg"  alt="Photo 1" onclick="openModal(this)"></div>
+  
+    
+    <!-- Add more images manually -->
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="arrow left" onclick="navigate(-1)">&#8592;</button>
+      <img id="modal-img" />
+      <button class="arrow right" onclick="navigate(1)">&#8594;</button>
+      <button class="close" onclick="closeModal()">X</button>
+    </div>
+  </div>
+
+  <script>
+    const gallery = document.getElementById("gallery");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modal-img");
+    let allImages = Array.from(gallery.querySelectorAll("img"));
+    let currentIndex = 0;
+
+    function openModal(imgElement) {
+      currentIndex = allImages.indexOf(imgElement);
+      modalImg.src = imgElement.src;
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    function navigate(direction) {
+      currentIndex = (currentIndex + direction + allImages.length) % allImages.length;
+      modalImg.src = allImages[currentIndex].src;
+    }
+  </script>
+</body>
+</html>

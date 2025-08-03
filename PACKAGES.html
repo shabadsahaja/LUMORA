@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Packages</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      overflow-x: hidden;
+    }
+    header {
+      background: none; /* ✨ No background */
+      color: #333; /* ✨ Slight pink to match theme */
+      padding: 20px;
+      text-align: center;
+      font-size: 48px; /* ✨ Slightly bigger header */
+      letter-spacing: 2px;
+      font-family: 'Dancing Script', cursive; /* ✨ Cursive font */
+    }
+    .packages-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* ✨ 2 columns */
+      gap: 20px;
+      padding: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .package-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .package-card:hover {
+      transform: translateY(-10px);
+    }
+    .package-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .package-content {
+      padding: 20px;
+      text-align: center;
+    }
+    .package-content h2 {
+      margin-top: 0;
+      font-family: 'Dancing Script', cursive; /* ✨ Cursive headings */
+      font-size: 32px;
+      color: #e91e63;
+    }
+    .package-content p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 10px 0 20px;
+    }
+    .package-content .price {
+      font-weight: bold;
+      color: #444;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .book-btn {
+      display: inline-block;
+      background: #e91e63;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+    .book-btn:hover {
+      background: #c2185b;
+    }
+
+    /* 📱 Responsive: 1 card per row on smaller screens */
+    @media (max-width: 768px) {
+      .packages-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- ✨ Link the Dancing Script font -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<header>
+  PACKAGES
+</header>
+
+<div class="packages-container">
+
+  <div class="package-card">
+    <img src="wedding.jpg" alt="Wedding Photography" />
+    <div class="package-content">
+      <h2>Wedding Package</h2>
+      <p>Candid, traditional, cinematic wedding photography capturing every special moment beautifully.</p>
+      <div class="price">Starts from ₹50,000</div>
+      <a href="booking.html" class="book-btn">Book Now</a>
+    </div>
+  </div>
+
+  <div class="package-card">
+    <img src="prewed1.jpg" alt="Pre-Wedding Photography" />
+    <div class="package-content">
+      <h2>Pre-Wedding Package</h2>
+      <p>Romantic pre-wedding shoots at stunning outdoor or indoor locations customized just for you.</p>
+      <div class="price">Starts from ₹20,000</div>
+      <a href="booking.html" class="book-btn">Book Now</a>
+    </div>
+  </div>
+
+  <div class="package-card">
+    <img src="HBD8.jpg" alt="Birthday Photography" />
+    <div class="package-content">
+      <h2>Birthday Package</h2>
+      <p>Celebrate your big day with vibrant, lively, and joyful photography coverage.</p>
+      <div class="price">Starts from ₹10,000</div>
+      <a href="booking.html" class="book-btn">Book Now</a>
+    </div>
+  </div>
+
+  <div class="package-card">
+    <img src="BABY8.jpg" alt="Baby Shoot" />
+    <div class="package-content">
+      <h2>Baby Shoot Package</h2>
+      <p>Capture the cuteness and innocence of your little one with creative baby photography.</p>
+      <div class="price">Starts from ₹8,000</div>
+      <a href="booking.html" class="book-btn">Book Now</a>
+    </div>
+  </div>
+
+  <div class="package-card">
+    <img src="NATURE24.jpg" alt="Nature Photography" />
+    <div class="package-content">
+      <h2>Nature Shoot</h2>
+      <p>Beautiful nature and landscape photography, perfect for portfolios and wall art collections.</p>
+      <div class="price">Starts from ₹5,000</div>
+      <a href="booking.html" class="book-btn">Book Now</a>
+    </div>
+  </div>
+
+  <div class="package-card">
+    <img src="commercial2.jpg" alt="Commercial Photography" />
+    <div class="package-content">
+      <h2>Commercial Package</h2>
+      <p>Professional shoots for brands, products, advertisements, and corporate portfolios.</p>
+      <div class="price">Starts from ₹15,000</div>
+      <a href="booking.html" class="book-btn">Book Now</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
+<!--packages-->

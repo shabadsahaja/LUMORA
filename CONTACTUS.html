@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - LUMORA Photography</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: url('nature.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 2rem;
+      text-align: center;
+      color: black;
+      background: none;
+      flex: 1;
+    }
+
+    h1 {
+      font-family: 'Edwardian Script ITC', cursive;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .contact-form {
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+      transition: transform 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .contact-form:hover {
+      transform: scale(1.05);
+    }
+
+    .contact-form label {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      display: block;
+      text-align: left;
+      color: #333;
+    }
+
+    .contact-form .input-wrapper {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .contact-form input, 
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      padding-left: 3rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: #333;
+      transition: border 0.3s ease;
+      background: transparent;
+      box-sizing: border-box;
+      outline: 2px solid black;
+    }
+
+    .contact-form textarea {
+      height: 100px;
+    }
+
+    .contact-form input:focus, 
+    .contact-form textarea:focus {
+      border-color: #4e9fd1;
+      outline: 2px solid black;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #bbb;
+    }
+
+    .contact-form .input-wrapper i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    .contact-form button {
+      background-color: #222;
+      color: #fff;
+      padding: 0.8rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background-color: #4e9fd1;
+    }
+
+    .social-icons {
+      position: fixed;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      z-index: 10;
+    }
+
+    .social-icons a, .social-icons button {
+      font-size: 3rem;
+      color: white;
+      transition: transform 0.3s ease;
+      display: block;
+      text-align: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 1rem;
+    }
+
+    .social-icons a:hover, .social-icons button:hover {
+      transform: scale(1.2);
+    }
+
+    .contact-info {
+      display: none;
+      text-align: center;
+      color: white;
+      font-size: 1rem;
+      padding-top: 0.5rem;
+    }
+
+    .contact-info a {
+      display: block;
+      margin: 0.3rem 0;
+      color: white;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-info a:hover {
+      color: #4e9fd1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-family: 'Lucida Calligraphy', cursive;
+      color: #fff;
+      background-color: transparent;
+      position: relative;
+      width: 100%;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-form {
+        max-width: 100%;
+        padding: 1.5rem;
+      }
+
+      .social-icons {
+        right: 1rem;
+        top: 70%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="contact-section">
+    <h1>Contact Us</h1>
+    <p>Get in Touch – Let’s Capture the Magic!</p>
+
+    <form action="#" method="POST" class="contact-form" id="contactForm">
+      <div class="input-wrapper">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your full name"
+               pattern="^[A-Za-z\s]+$" title="Name should contain only letters and spaces.">
+      </div>
+
+      <div class="input-wrapper">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="Your email address"
+               pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$" title="Email should be a valid Gmail address.">
+      </div>
+
+      <div class="input-wrapper">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="Your phone number"
+               pattern="^\d{10}$" title="Enter a 10-digit phone number without spaces or symbols.">
+      </div>
+
+      <div class="input-wrapper">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required placeholder="Your message"></textarea>
+      </div>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <div class="social-icons">
+    <div>
+      <button onclick="toggleVisibility('call-info')">
+        <i class="fas fa-phone-alt"></i>
+      </button>
+      <div id="call-info" class="contact-info">
+        <a href="tel:9515508259">9751467259</a>
+        <a href="tel:8019351225">8276523425</a>
+        <a href="tel:9849862505">9841893405</a>
+      </div>
+    </div>
+
+    <div>
+      <button onclick="toggleVisibility('whatsapp-info')">
+        <i class="fab fa-whatsapp"></i>
+      </button>
+      <div id="whatsapp-info" class="contact-info">
+        <a href="https://wa.me/9515508259">9751467259</a>
+        <a href="https://wa.me/8019351225">8276523425</a>
+        <a href="https://wa.me/9849862505">9841893405</a>
+      </div>
+    </div>
+
+    <a href="https://instagram.com/lumor_a25" target="_blank" title="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+  </div>
+
+  <footer>&copy; 2025 LUMORA Photography. All Rights Reserved.</footer>
+
+  <script>
+    function toggleVisibility(id) {
+      var infoDiv = document.getElementById(id);
+      infoDiv.style.display = (infoDiv.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // Optional: JavaScript validation fallback
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      const namePattern = /^[A-Za-z\s]+$/;
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      const phonePattern = /^\d{10}$/;
+
+      if (!namePattern.test(name)) {
+        alert("Please enter a valid name (letters and spaces only).");
+        e.preventDefault();
+      } else if (!emailPattern.test(email)) {
+        alert("Please enter a valid Gmail address.");
+        e.preventDefault();
+      } else if (!phonePattern.test(phone)) {
+        alert("Please enter a 10-digit phone number.");
+        e.preventDefault();
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - LUMORA Photography</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: url('NATURE13.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Back arrow button on top-left */
+    .back-button {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      font-size: 2rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 20;
+      padding: 0;
+      outline: none;
+      transition: color 0.3s ease;
+    }
+    .back-button:hover {
+      color: #4e9fd1;
+    }
+
+    .contact-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 2rem;
+      text-align: center;
+      color: black;
+      background: none;
+      flex: 1;
+    }
+
+    h1 {
+      font-family: 'Edwardian Script ITC', cursive;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .contact-form {
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+      transition: transform 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .contact-form:hover {
+      transform: scale(1.05);
+    }
+
+    .contact-form label {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      display: block;
+      text-align: left;
+      color: #333;
+    }
+
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .contact-form input, 
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      padding-left: 3rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: #333;
+      transition: border 0.3s ease;
+      background: transparent;
+      box-sizing: border-box;
+      outline: 2px solid black;
+    }
+
+    .contact-form textarea {
+      height: 100px;
+    }
+
+    .contact-form input:focus, 
+    .contact-form textarea:focus {
+      border-color: #4e9fd1;
+      outline: 2px solid black;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #bbb;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    .contact-form button[type="submit"] {
+      background-color: #222;
+      color: #fff;
+      padding: 0.8rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    .contact-form button[type="submit"]:hover {
+      background-color: #4e9fd1;
+    }
+
+    .social-icons {
+      position: fixed;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      z-index: 10;
+    }
+
+    .social-icons a, .social-icons button {
+      font-size: 3rem;
+      color: white;
+      transition: transform 0.3s ease;
+      display: block;
+      text-align: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 1rem;
+    }
+
+    .social-icons a:hover, .social-icons button:hover {
+      transform: scale(1.2);
+    }
+
+    .contact-info {
+      display: none;
+      text-align: center;
+      color: white;
+      font-size: 1rem;
+      padding-top: 0.5rem;
+    }
+
+    .contact-info a {
+      display: block;
+      margin: 0.3rem 0;
+      color: white;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-info a:hover {
+      color: #4e9fd1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-family: 'Lucida Calligraphy', cursive;
+      color: #fff;
+      background-color: transparent;
+      position: relative;
+      width: 100%;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-form {
+        max-width: 100%;
+        padding: 1.5rem;
+      }
+
+      .social-icons {
+        right: 1rem;
+        top: 70%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="back-button" onclick="history.back()" aria-label="Go back">
+    <i class="fas fa-arrow-left"></i>
+  </button>
+
+  <section class="contact-section">
+    <h1>Contact Us</h1>
+    <p>Get in Touch – Let’s Capture the Magic!</p>
+
+    <form class="contact-form" method="post" name="google-sheet" novalidate>
+      <div class="input-wrapper">
+        <label for="name">User Name</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="username" 
+          required 
+          placeholder="User name" 
+          pattern="[A-Za-z\s]+" 
+          title="Please enter only alphabets and spaces"
+          autocomplete="off"
+        >
+        <i class="fas fa-user"></i>
+      </div>
+
+      <div class="input-wrapper">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          required 
+          placeholder="Email address"
+          autocomplete="off"
+        >
+        <i class="fas fa-envelope"></i>
+      </div>
+
+      <div class="input-wrapper">
+        <label for="phone">Phone Number</label>
+        <input 
+          type="tel" 
+          id="phone" 
+          name="phone" 
+          placeholder="Phone number" 
+          maxlength="10"
+          autocomplete="off"
+        >
+        <i class="fas fa-phone-alt"></i>
+      </div>
+
+      <div class="input-wrapper">
+        <label for="message">Message</label>
+        <textarea 
+          id="message" 
+          name="message" 
+          rows="4" 
+          required 
+          placeholder="Your message"
+        ></textarea>
+        <i class="fas fa-comment"></i>
+      </div>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <div class="social-icons">
+    <div>
+      <button onclick="toggleVisibility('call-info')" aria-label="Call numbers">
+        <i class="fas fa-phone-alt"></i>
+      </button>
+      <div id="call-info" class="contact-info">
+        <a href="tel:9515508259">9515508259</a>
+        <a href="tel:8019351225">8019351225</a>
+        <a href="tel:9849862505">9849862505</a>
+      </div>
+    </div>
+
+    <div>
+      <button onclick="toggleVisibility('whatsapp-info')" aria-label="Whatsapp numbers">
+        <i class="fab fa-whatsapp"></i>
+      </button>
+      <div id="whatsapp-info" class="contact-info">
+        <a href="https://wa.me/9515508259" target="_blank" rel="noopener noreferrer">9515508259</a>
+        <a href="https://wa.me/8019351225" target="_blank" rel="noopener noreferrer">8019351225</a>
+        <a href="https://wa.me/9849862505" target="_blank" rel="noopener noreferrer">9849862505</a>
+      </div>
+    </div>
+
+    <a href="https://instagram.com/lumor_a25" target="_blank" rel="noopener noreferrer" title="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+  </div>
+
+  <footer>&copy; 2025 LUMORA Photography. All Rights Reserved.</footer>
+
+ <!-- <script>
+  function toggleVisibility(id) {
+    const infoDiv = document.getElementById(id);
+    infoDiv.style.display = (infoDiv.style.display === 'block') ? 'none' : 'block';
+  }
+
+  const phoneInput = document.getElementById('phone');
+  phoneInput.addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 10);
+  });
+
+  const form = document.querySelector('.contact-form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
+    const message = form.message.value.trim();
+
+    const nameRegex = /^[A-Za-z\s]+$/;
+    if (!nameRegex.test(name)) {
+      alert('Please enter a valid name containing only alphabets and spaces.');
+      form.name.focus();
+      return;
+    }
+
+    if (!email) {
+      alert('Please enter a valid email address.');
+      form.email.focus();
+      return;
+    }
+
+    if (!message) {
+      alert('Please enter a message.');
+      form.message.focus();
+      return;
+    }
+
+    form.reset();
+
+    const confirmationMessage = document.createElement('div');
+    confirmationMessage.style.marginTop = '1rem';
+    confirmationMessage.style.padding = '1rem';
+    confirmationMessage.style.borderRadius = '12px';
+    // Removed background color for transparent look
+    // confirmationMessage.style.backgroundColor = 'rgba(78, 159, 209, 0.85)';
+    confirmationMessage.style.color = '#fff';
+    confirmationMessage.style.fontSize = '1.2rem';
+    confirmationMessage.style.fontWeight = '600';
+    confirmationMessage.style.fontFamily = "'Times New Roman'"; // updated font
+    confirmationMessage.style.textAlign = 'center';
+    confirmationMessage.textContent = Thankyou,yourmessagehasbeensentsuccessfully
+
+    form.style.display = 'none'; 
+    form.parentNode.appendChild(confirmationMessage);
+  });
+</script> -->
+<!-- <script>
+const scriptURL = 'https://script.google.com/macros/s/AKfycbydC8AuEXRRYQj3c31ngPdBCQUTuqS1cDPeEn9OJNtXFSz7tR-WI6mpmZ6Au7ZXrSvexg/exec'
+const form = document.forms['google-sheet']
+form.addEventListener('submit', e => {
+e.preventDefault()
+fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+.then(response => alert("Thanks for Contacting us..! We Will Contact You Soon..."))
+.catch(error => console.error('Error!', error.message))
+})
+
+</script>
+</body>
+</html> --> -->

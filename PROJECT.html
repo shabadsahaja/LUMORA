@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Defines the document type as HTML5 and sets the language to English -->
+<head>
+    <meta charset="UTF-8">
+    <!-- Specifies the character encoding for the document (UTF-8) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Ensures proper scaling on mobile devices -->
+    <title>LUMORA - Photography</title>
+    <!-- Sets the title of the page, displayed in the browser tab -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Links to an external CSS stylesheet (styles.css) -->
+
+   <!-- Import Lucida Calligraphy Font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lucida+Calligraphy&display=swap" rel="stylesheet">
+    <!-- Imports a specific font (Lucida Calligraphy) for styling text -->
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        /* Resets margin and padding for the body, sets the default font family to Arial, and hides the overflow */
+
+        footer, h1, h5, header nav ul li a {
+            font-family: 'Lucida Calligraphy', cursive;
+        }
+        /* Applies the Lucida Calligraphy font to footer, h1, h5, and navigation links */-->
+
+        /* Slideshow Container */
+        .slideshow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        /* Makes the slideshow container fixed at the top of the page, covering full viewport, and places it behind other content (z-index: -1) */
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 3s ease-in-out; /* Slower transition */
+        }
+        /* Styles each slide with full-screen dimensions, ensuring images cover the container without distortion, and applies opacity transitions */
+
+        .slide.active {
+            opacity: 1;
+        }
+        /* When a slide has the class "active", its opacity is set to 1, making it visible */
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        /* Styles the loading screen with a dark overlay that covers the entire viewport and centers its content */
+
+        #loading-screen h1 {
+            font-size: 1.8em;
+            margin: 0;
+        }
+        /* Styles the main heading inside the loading screen, increasing the font size and removing the margin */
+
+        #loading-screen h5 {
+            font-size: 1em;
+            margin: 8px 0;
+        }
+        /* Styles the subheading inside the loading screen with smaller font size and some margin */
+
+        #loading-screen img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 10px 0;
+            border: 3px solid white;
+        } 
+
+        /* Styles the logo image inside the loading screen, making it circular, ensuring it covers the container, and adds a border */
+      header .logo {
+    position: absolute;
+    top: 10px;
+    left: 20px; /* Move a little forward */
+    width: 80px; /* Increased size */
+    height: 80px; /* Keep it a perfect circle */
+    border-radius: 50%; /* Makes it circular */
+    object-fit: cover; /* Ensures the image covers the circular space without distortion */
+    border: 3px solid white; /* Optional: Adds a border around the logo */
+}
+
+       header nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content:right;
+    background-color:none;
+    margin: 0;
+    position: relative;
+    left: 5px; /* Move the entire navigation menu to the right */
+}
+        /* Styles the navigation menu as a horizontal list, removing bullet points and aligning the items centrally */
+
+        header nav ul li {
+            margin: 15px;
+        }
+        /* Adds space between the list items (navigation links) */
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        /* Styles the navigation links with white color, removing underlines, and making the text bold */
+
+            
+footer {
+    background-color:rgba(0, 0, 0, 0.7);
+    color: #fff;
+    text-align: center;
+    font-size: 1em;
+    padding: 10px;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+        /* Styles the footer with a dark background and white text, centers the text, and adds padding */
+    </style>
+</head>
+<body>
+
+    <!-- Slideshow Container -->
+    <div class="slideshow-container">
+        <div class="slide active" style="background-image: url('G.jpg');"></div> 
+        <div class="slide" style="background-image: url('img1.jpg');"></div> 
+        <div class="slide" style="background-image: url('img2.jpg');"></div> 
+        <div class="slide" style="background-image: url('img3.jpg');"></div> 
+        <div class="slide" style="background-image: url('img4.jpg');"></div> 
+        <div class="slide" style="background-image: url('img5.jpg');"></div> 
+        <div class="slide" style="background-image: url('img6.jpg');"></div> 
+    </div>
+    <!-- The slideshow container holds individual slides with background images that will transition between each other -->
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <h1>LUMORA</h1>
+        <img src="logo.jpg" alt="LUMORA Logo">
+        <h5>Chasing Light, Capturing Life</h5>
+    </div>
+    <!-- The loading screen is displayed initially, showing the brand name, logo, and tagline -->
+
+    <!-- Navigation Header -->
+    <header>
+          <img src="logo.jpg" alt="LUMORA Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="PROJECT.html">HOME</a></li>
+                <li><a href="GALLERY.html">GALLERY</a></li>
+                <li><a href="service.html">SERVICES</a></li>
+                <li><a href="PACKAGES.html">PACKAGES</a></li>
+                <li><a href="ABOUTUS.html">ABOUT US</a></li>
+                <li><a href="CONTACTUS.html">CONTACT US</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Navigation menu with links to different sections of the page -->
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy;2025 LUMORA. All Rights Reserved.</p>
+    </footer>
+    <!-- Footer with copyright information -->    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const slides = document.querySelectorAll(".slide");
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle("active", i === index);
+                });
+            }
+
+            // Slide transition every 3 seconds
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }, 3000);
+
+            // Hide loading screen after 3 seconds
+            setTimeout(() => {
+                document.getElementById("loading-screen").style.display = "none";
+            }, 3000);
+        });
+    </script>
+    <!-- JavaScript to control the slideshow and hide the loading screen after a set period -->
+</body>
+</html>                                                                                           
